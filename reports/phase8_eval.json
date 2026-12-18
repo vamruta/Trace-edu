@@ -1,0 +1,2565 @@
+{
+ "dataset": "Mohler (reduced splits)",
+ "asap_sas_status": "not_run (Kaggle dataset not downloaded; asap_splits=null)",
+ "variation_note": "Mean and sample standard deviation (ddof=1) are computed over 3 seeded reshuffles of the calibration and test splits using cached outputs. This measures split variation, not LLM sampling variation.",
+ "reshuffle_seeds": [
+  42,
+  43,
+  44
+ ],
+ "alphas": [
+  0.05,
+  0.1,
+  0.2
+ ],
+ "default_alpha": 0.1,
+ "splits": {
+  "dev": 60,
+  "calibration": 90,
+  "test": 90
+ },
+ "citation": "Sinha, S. R., Parikh, A., & Sweta, S. (2026). Meta-Edu: An adaptive multi-agent framework for educational content generation and assessment. In 2026 IEEE International Conference on AI Engineering and Innovations (AIEI), [MISSING: month], pp. [MISSING: pages], [MISSING: city]. IEEE. https://doi.org/10.1109/AIEI69164.2026.11497270",
+ "phase4_hand_checked_agreement": {
+  "claims": 100,
+  "tau": 0.5,
+  "agreement": 0.62,
+  "kappa": 0.255,
+  "human_supported": 76,
+  "verifier_supported": 48
+ },
+ "meta_edu_algo1_footnote": {
+  "pool_n": 180,
+  "n_iterative": 0,
+  "iterative_route_rate": 0.0
+ },
+ "crepes_max_abs_diff": {
+  "TRACE-Edu (full)": 0.0,
+  "Single-pass RAG": 0.0,
+  "Always-iterative": 0.0,
+  "keyword router (Meta-Edu-style)": 0.0,
+  "Zero-shot grader (no RAG)": 0.0,
+  "Threshold on c_R * support (matched abstention)": 0.0,
+  "w/o Router (always single-pass)": 0.0,
+  "w/o Verifier (w2=0, refit)": 0.0,
+  "w/o Conformal layer (release all)": 0.0
+ },
+ "identical_test_ids_verified": true,
+ "baseline_methods": [
+  "TRACE-Edu (full)",
+  "Single-pass RAG",
+  "Always-iterative",
+  "keyword router (Meta-Edu-style)",
+  "Zero-shot grader (no RAG)",
+  "Threshold on c_R * support (matched abstention)"
+ ],
+ "ablation_methods": [
+  "TRACE-Edu (full)",
+  "w/o Router (always single-pass)",
+  "w/o Verifier (w2=0, refit)",
+  "w/o Conformal layer (release all)"
+ ],
+ "aggregated": {
+  "TRACE-Edu (full)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9778,
+     "std": 0.0111,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5555,
+     "std": 0.2247,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 5.4351,
+     "std": 0.8221,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9408,
+     "std": 0.0548,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9778,
+     "std": 0.0385,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0222,
+     "std": 0.0385,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.3333,
+     "std": 0.0,
+     "n": 1
+    },
+    "released_mae": {
+     "mean": 0.6667,
+     "std": 0.0,
+     "n": 1
+    },
+    "avg_set_size": {
+     "mean": 5.0481,
+     "std": 0.3929,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 3.4257,
+     "std": 0.3854,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8,
+     "std": 0.04,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9482,
+     "std": 0.0232,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0518,
+     "std": 0.0232,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.1786,
+     "std": 0.1557,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 0.4405,
+     "std": 0.3918,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.2185,
+     "std": 0.1316,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.2366,
+     "std": 0.1403,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   }
+  },
+  "Single-pass RAG": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9778,
+     "std": 0.0111,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5518,
+     "std": 0.1932,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 5.4641,
+     "std": 0.788,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9371,
+     "std": 0.0612,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0259,
+     "std": 0.0357,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.1666,
+     "std": 0.2357,
+     "n": 2
+    },
+    "released_mae": {
+     "mean": 0.3333,
+     "std": 0.4714,
+     "n": 2
+    },
+    "avg_set_size": {
+     "mean": 5.0111,
+     "std": 0.3663,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 3.3657,
+     "std": 0.3778,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8037,
+     "std": 0.042,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9482,
+     "std": 0.0232,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0518,
+     "std": 0.0232,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.1786,
+     "std": 0.1557,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 0.4405,
+     "std": 0.3918,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.2111,
+     "std": 0.1128,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.2372,
+     "std": 0.146,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "Always-iterative": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2645,
+     "std": 0.0548,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0567,
+     "std": 0.0237,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2593,
+     "std": 0.034,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.3852,
+     "std": 0.032,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.6704,
+     "std": 0.1032,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1234,
+     "std": 0.0309,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9593,
+     "std": 0.0232,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5704,
+     "std": 0.134,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 8.0554,
+     "std": 0.896,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 9.5073,
+     "std": 0.2893,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 15004.3,
+     "std": 859.5242,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 32.16,
+     "std": 3.1817,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.856,
+     "std": 0.0167,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2645,
+     "std": 0.0548,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0567,
+     "std": 0.0237,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2593,
+     "std": 0.034,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.3852,
+     "std": 0.032,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.6704,
+     "std": 0.1032,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1234,
+     "std": 0.0309,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9148,
+     "std": 0.0449,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9963,
+     "std": 0.0064,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0037,
+     "std": 0.0064,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 1
+    },
+    "released_mae": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 1
+    },
+    "avg_set_size": {
+     "mean": 5.0593,
+     "std": 0.2898,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 4.0725,
+     "std": 0.3992,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 9.5073,
+     "std": 0.2893,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 15004.3,
+     "std": 859.5242,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 32.16,
+     "std": 3.1817,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.856,
+     "std": 0.0167,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2645,
+     "std": 0.0548,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0567,
+     "std": 0.0237,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2593,
+     "std": 0.034,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.3852,
+     "std": 0.032,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.6704,
+     "std": 0.1032,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1234,
+     "std": 0.0309,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.7963,
+     "std": 0.017,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.8592,
+     "std": 0.0357,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.1408,
+     "std": 0.0357,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.4243,
+     "std": 0.0225,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.064,
+     "std": 0.1785,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.3296,
+     "std": 0.1873,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.637,
+     "std": 0.0313,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 9.5073,
+     "std": 0.2893,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 15004.3,
+     "std": 859.5242,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 32.16,
+     "std": 3.1817,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.856,
+     "std": 0.0167,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "keyword router (Meta-Edu-style)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2907,
+     "std": 0.0577,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0562,
+     "std": 0.0244,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2704,
+     "std": 0.0421,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4333,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5704,
+     "std": 0.1229,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1123,
+     "std": 0.0433,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9667,
+     "std": 0.0294,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.563,
+     "std": 0.0548,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 7.3117,
+     "std": 0.5034,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 7.2483,
+     "std": 0.1728,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 11421.1667,
+     "std": 578.4144,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 25.1,
+     "std": 1.9266,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.6961,
+     "std": 0.0106,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.3963,
+     "std": 0.0256,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2907,
+     "std": 0.0577,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0562,
+     "std": 0.0244,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2704,
+     "std": 0.0421,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4333,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5704,
+     "std": 0.1229,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1123,
+     "std": 0.0433,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9037,
+     "std": 0.0501,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9778,
+     "std": 0.0385,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0222,
+     "std": 0.0385,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.6667,
+     "std": 0.0,
+     "n": 1
+    },
+    "released_mae": {
+     "mean": 1.3333,
+     "std": 0.0,
+     "n": 1
+    },
+    "avg_set_size": {
+     "mean": 5.1,
+     "std": 0.2728,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 4.5605,
+     "std": 1.25,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 7.2483,
+     "std": 0.1728,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 11421.1667,
+     "std": 578.4144,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 25.1,
+     "std": 1.9266,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.6961,
+     "std": 0.0106,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.3963,
+     "std": 0.0256,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2907,
+     "std": 0.0577,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0562,
+     "std": 0.0244,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2704,
+     "std": 0.0421,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4333,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5704,
+     "std": 0.1229,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1123,
+     "std": 0.0433,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8296,
+     "std": 0.0128,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.8889,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.1111,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.7,
+     "std": 0.1,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.4,
+     "std": 0.3606,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.4333,
+     "std": 0.1334,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.7895,
+     "std": 0.1093,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 7.2483,
+     "std": 0.1728,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 11421.1667,
+     "std": 578.4144,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 25.1,
+     "std": 1.9266,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.6961,
+     "std": 0.0106,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.3963,
+     "std": 0.0256,
+     "n": 3
+    }
+   }
+  },
+  "Zero-shot grader (no RAG)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.3015,
+     "std": 0.0466,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.144,
+     "std": 0.012,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.4185,
+     "std": 0.0501,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.5222,
+     "std": 0.0222,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.4037,
+     "std": 0.1278,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.2281,
+     "std": 0.0547,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9852,
+     "std": 0.0256,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5074,
+     "std": 0.2001,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 14.6667,
+     "std": 2.3094,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 1129.9333,
+     "std": 41.1942,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 10.0367,
+     "std": 0.4801,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.3015,
+     "std": 0.0466,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.144,
+     "std": 0.012,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.4185,
+     "std": 0.0501,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.5222,
+     "std": 0.0222,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.4037,
+     "std": 0.1278,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.2281,
+     "std": 0.0547,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9556,
+     "std": 0.0577,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.0963,
+     "std": 0.2144,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 10.6667,
+     "std": 2.3094,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 1129.9333,
+     "std": 41.1942,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 10.0367,
+     "std": 0.4801,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.3015,
+     "std": 0.0466,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.144,
+     "std": 0.012,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.4185,
+     "std": 0.0501,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.5222,
+     "std": 0.0222,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.4037,
+     "std": 0.1278,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.2281,
+     "std": 0.0547,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8333,
+     "std": 0.1238,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.7074,
+     "std": 0.2539,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.2926,
+     "std": 0.2539,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.3315,
+     "std": 0.0894,
+     "n": 2
+    },
+    "released_mae": {
+     "mean": 0.9448,
+     "std": 0.3014,
+     "n": 2
+    },
+    "avg_set_size": {
+     "mean": 3.8593,
+     "std": 0.8929,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 4.9266,
+     "std": 2.6908,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 1129.9333,
+     "std": 41.1942,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 10.0367,
+     "std": 0.4801,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "Threshold on c_R * support (matched abstention)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1211,
+     "std": 0.0488,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1211,
+     "std": 0.0488,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "abstention_rate": {
+     "mean": 0.9778,
+     "std": 0.0385,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0222,
+     "std": 0.0385,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.8333,
+     "std": 0.0,
+     "n": 1
+    },
+    "released_mae": {
+     "mean": 2.1667,
+     "std": 0.0,
+     "n": 1
+    },
+    "avg_set_size": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1211,
+     "std": 0.0488,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "abstention_rate": {
+     "mean": 0.9482,
+     "std": 0.0232,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0518,
+     "std": 0.0232,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.627,
+     "std": 0.1125,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.2857,
+     "std": 0.4948,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   }
+  },
+  "w/o Router (always single-pass)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9778,
+     "std": 0.0111,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5518,
+     "std": 0.1932,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 5.4641,
+     "std": 0.788,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9371,
+     "std": 0.0612,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0259,
+     "std": 0.0357,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.1666,
+     "std": 0.2357,
+     "n": 2
+    },
+    "released_mae": {
+     "mean": 0.3333,
+     "std": 0.4714,
+     "n": 2
+    },
+    "avg_set_size": {
+     "mean": 5.0111,
+     "std": 0.3663,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 3.3657,
+     "std": 0.3778,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1327,
+     "std": 0.0457,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8037,
+     "std": 0.042,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.9482,
+     "std": 0.0232,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0518,
+     "std": 0.0232,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.1786,
+     "std": 0.1557,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 0.4405,
+     "std": 0.3918,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.2111,
+     "std": 0.1128,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.2372,
+     "std": 0.146,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 5.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6428.2,
+     "std": 54.4747,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.17,
+     "std": 0.6022,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5138,
+     "std": 0.0024,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "w/o Verifier (w2=0, refit)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1676,
+     "std": 0.0265,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9519,
+     "std": 0.017,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.5074,
+     "std": 0.1239,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 6.7964,
+     "std": 0.4877,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6024.0,
+     "std": 46.977,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 12.7967,
+     "std": 0.5255,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1676,
+     "std": 0.0265,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.9296,
+     "std": 0.017,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "released_mae": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "avg_set_size": {
+     "mean": 5.2407,
+     "std": 0.0559,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 4.9309,
+     "std": 0.365,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6024.0,
+     "std": 46.977,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 12.7967,
+     "std": 0.5255,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2923,
+     "std": 0.0528,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.068,
+     "std": 0.0156,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2889,
+     "std": 0.0401,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4778,
+     "std": 0.0334,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5334,
+     "std": 0.106,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1676,
+     "std": 0.0265,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.8185,
+     "std": 0.0256,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.8963,
+     "std": 0.0256,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 0.1037,
+     "std": 0.0256,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.6389,
+     "std": 0.0241,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.4722,
+     "std": 0.1339,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 4.4074,
+     "std": 0.2498,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": 2.9246,
+     "std": 0.1171,
+     "n": 3
+    },
+    "mean_llm_calls": {
+     "mean": 4.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6024.0,
+     "std": 46.977,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 12.7967,
+     "std": 0.5255,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "iter_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "w/o Conformal layer (release all)": {
+   "0.05": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.7222,
+     "std": 0.0484,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.1": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.7222,
+     "std": 0.0484,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   },
+   "0.2": {
+    "qwk": {
+     "mean": 0.2903,
+     "std": 0.057,
+     "n": 3
+    },
+    "cohen_kappa": {
+     "mean": 0.0617,
+     "std": 0.0203,
+     "n": 3
+    },
+    "exact_accuracy": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "within_1_accuracy": {
+     "mean": 0.4741,
+     "std": 0.0357,
+     "n": 3
+    },
+    "mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "ece": {
+     "mean": 0.1257,
+     "std": 0.0432,
+     "n": 3
+    },
+    "empirical_coverage": {
+     "mean": 0.2778,
+     "std": 0.0484,
+     "n": 3
+    },
+    "abstention_rate": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "release_rate": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "released_exact_error": {
+     "mean": 0.7222,
+     "std": 0.0484,
+     "n": 3
+    },
+    "released_mae": {
+     "mean": 1.5445,
+     "std": 0.1262,
+     "n": 3
+    },
+    "avg_set_size": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "q_hat": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "mean_llm_calls": {
+     "mean": 5.2183,
+     "std": 0.0654,
+     "n": 3
+    },
+    "mean_tokens": {
+     "mean": 6905.6,
+     "std": 163.8287,
+     "n": 3
+    },
+    "mean_latency_s": {
+     "mean": 17.7767,
+     "std": 0.7651,
+     "n": 3
+    },
+    "claim_support_rate": {
+     "mean": 0.5316,
+     "std": 0.002,
+     "n": 3
+    },
+    "iter_rate": {
+     "mean": 0.0407,
+     "std": 0.0129,
+     "n": 3
+    }
+   }
+  }
+ }
+}

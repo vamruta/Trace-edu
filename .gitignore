@@ -22,3 +22,5 @@ cal_scores_*.json
 models/
 round_*.json
 checkpoints/
+raw_reshuffles.json
+raw_runs/

@@ -89,3 +89,9 @@ feedback:
   n_rounds: 5
   checkpoint_dir: "cache/feedback"
   retrain_every_round: true
+
+eval:
+  # 3 seeded reshuffles of calibration + test (measures split variation, not LLM sampling variation).
+  reshuffle_seeds: [42, 43, 44]
+  zeroshot_dir: "cache/zeroshot"
+  raw_output_path: "cache/eval/raw_reshuffles.json"

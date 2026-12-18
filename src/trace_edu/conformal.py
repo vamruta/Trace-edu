@@ -253,7 +253,11 @@ def cross_check_crepes(
             residuals.append(float(cal_labels[s.id] - yh))
             sigmas.append(compute_sigma(s, weights, base))
     cr = ConformalRegressor().fit(residuals=np.asarray(residuals), sigmas=np.asarray(sigmas))
-    lo, hi = cr.predict_int(y_hat=np.array([0.0]), sigmas=np.array([1.0]), confidence=1.0 - alpha)[0]
+    # Subtract 1e-12 from confidence so crepes's int((1 - confidence)*(n+1)) does not
+    # lose 1 due to IEEE-754 float error (e.g. 1 - 0.8 = 0.19999999999999996 when (n+1)*alpha is integer).
+    lo, hi = cr.predict_int(
+        y_hat=np.array([0.0]), sigmas=np.array([1.0]), confidence=max(0.0, (1.0 - alpha) - 1e-12)
+    )[0]
     if math.isinf(hi) or math.isinf(lo):
         return math.inf
     return float((hi - lo) / 2.0)
@@ -279,8 +283,13 @@ def grade_fields(
     weights: Sequence[float],
     q_hat: float,
     base: float = 0.25,
+    require_evidence: bool = True,
 ) -> dict:
-    """Compute the Grader agent's owned fields for a single state."""
+    """Compute the Grader agent's owned fields for a single state.
+
+    require_evidence=True (default for all RAG modes) auto-escalates when no passage
+    passed theta. Set require_evidence=False only for the Zero-shot (no RAG) baseline.
+    """
     yh = y_hat_of(state)
     sig = compute_sigma(state, weights, base)
     if state.error or yh is None:
@@ -292,8 +301,8 @@ def grade_fields(
             "decision": "escalate",
         }
     interval, pset = predict_set(yh, sig, q_hat, state.max_mark)
-    # Release only when evidence exists AND prediction set holds exactly one mark.
-    if not state.evidence:
+    # Release only when evidence exists (in RAG modes) AND prediction set holds exactly one mark.
+    if require_evidence and not state.evidence:
         decision = "escalate"
     elif len(pset) == 1:
         decision = "release"
@@ -313,8 +322,11 @@ def grade_state(
     weights: Sequence[float],
     q_hat: float,
     base: float = 0.25,
+    require_evidence: bool = True,
 ) -> State:
-    return state.model_copy(update=grade_fields(state, weights, q_hat, base=base))
+    return state.model_copy(
+        update=grade_fields(state, weights, q_hat, base=base, require_evidence=require_evidence)
+    )
 
 
 def evaluate_predictions(
@@ -327,9 +339,13 @@ def evaluate_predictions(
     base: float = 0.25,
     ece_bins: int = 10,
     flag_margin: float = 0.03,
+    require_evidence: bool = True,
 ) -> dict:
     """Grade test states and compute coverage, release, released-error, and accuracy metrics."""
-    graded = [grade_state(s, weights, q_hat, base=base) for s in test_states]
+    graded = [
+        grade_state(s, weights, q_hat, base=base, require_evidence=require_evidence)
+        for s in test_states
+    ]
     n = len(graded)
     y_true = [test_labels[s.id] for s in graded]
 

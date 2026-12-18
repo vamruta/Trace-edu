@@ -1,7 +1,7 @@
 # TRACE-Edu
 
 Multi-agent RAG for short-answer grading and feedback, run locally with no paid API.
-Status: **Phase 7 (feedback loop)** — Phases 6 & 7 code ready (awaiting execution).
+Status: **Phase 8 (evaluation and ablations)** complete; ready for Phase 9.
 
 ## Setup (Python 3.11, git, NVIDIA driver, Ollama from https://ollama.com/download)
     py -3.11 -m venv .venv          # Linux: python3.11 -m venv .venv
@@ -137,6 +137,22 @@ Run the simulation:
 Optional flags: `--alpha 0.10 --initial-cal 50 --rounds 5 --no-retrain`.
 Outputs: `reports/phase7_feedback.json` and `reports/phase7_rounds.csv`.
 Notebook: `notebooks/phase7.ipynb`. Round checkpoints (`cache/feedback/round_*.json`, `round_*.json`, `checkpoints/`) are ignored by git.
+
+## Evaluation and ablations (Phase 8)
+Evaluates `TRACE-Edu (full)` against all Section 9 baselines and single-component ablations on identical splits over **3 seeded reshuffles** of `calibration` and `test` (`eval.reshuffle_seeds: [42, 43, 44]` in `config/params.yaml`), reporting mean +/- sample standard deviation (`ddof=1`). This measures split variation, not LLM sampling variation.
+
+- **Baselines (`reports/phase8_baselines.csv`)**: `TRACE-Edu (full)`, `Single-pass RAG`, `Always-iterative`, `keyword router (Meta-Edu-style)`, `Zero-shot grader (no RAG)` (`w2=0, w3=0`, `require_evidence=False`), and `Threshold on c_R * support (matched abstention)`.
+- **Ablations (`reports/phase8_ablations.csv`)**: `TRACE-Edu (full)`, `w/o Router (always single-pass)`, `w/o Verifier (w2=0, refit)`, and `w/o Conformal layer (release all)`.
+- **All alphas (`reports/phase8_all_alphas.csv`)**: raw numeric `*_mean` and `*_std` across `alpha in {0.05, 0.10, 0.20}` for all methods.
+- **ASAP-SAS**: not run (Kaggle dataset not downloaded; `asap_splits: null`).
+
+Commands (all tables regenerate in one command from cached outputs):
+
+    python -m trace_edu.eval run-zeroshot      # cache zero-shot (no RAG) grades on dev/cal/test (GPU)
+    python -m trace_edu.eval tables            # regenerate reports/phase8_*.csv and phase8_eval.json (CPU)
+    python -m trace_edu.eval all               # run-zeroshot followed by tables
+
+Notebook: `notebooks/phase8.ipynb`. Final tables live in `reports/`; raw per-reshuffle run outputs (`cache/eval/raw_reshuffles.json`, `raw_reshuffles.json`, `raw_runs/`) are ignored by git.
 
 ### Citations (flagged for Phase 9 references)
 - Sinha, S. R., Parikh, A., & Sweta, S. (2026). Meta-Edu: An adaptive multi-agent framework for educational content generation and assessment. In *2026 IEEE International Conference on AI Engineering and Innovations (AIEI)*, **[MISSING: month]**, pp. **[MISSING: pages]**, **[MISSING: city]**. IEEE. https://doi.org/10.1109/AIEI69164.2026.11497270
