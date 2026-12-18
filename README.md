@@ -1,7 +1,7 @@
 # TRACE-Edu
 
 Multi-agent RAG for short-answer grading and feedback, run locally with no paid API.
-Status: **Phase 6 (learned router)** — code ready (awaiting execution).
+Status: **Phase 7 (feedback loop)** — Phases 6 & 7 code ready (awaiting execution).
 
 ## Setup (Python 3.11, git, NVIDIA driver, Ollama from https://ollama.com/download)
     py -3.11 -m venv .venv          # Linux: python3.11 -m venv .venv
@@ -119,6 +119,24 @@ Commands:
     python -m trace_edu.router all             # run all three steps in order
 
 Notebook: `notebooks/phase6.ipynb`. Trained model files (`*.joblib`, `*.pkl`, `models/`) are ignored by git.
+
+## Feedback loop (Phase 7)
+Simulates online grading across disjoint rounds of the `test` split using the cached
+`(single-pass, iterative)` states from Phase 6 (zero new LLM calls):
+
+- Starts from an initial calibration subset (`feedback.initial_calibration_n: 50` on the 90-item reduced calibration split; corresponds to `200` on the full 700-item split) and the frozen Phase 6 router (`cache/models/learned_router.joblib`).
+- Processes `test` in `feedback.n_rounds: 5` rounds (18 answers/round). Each round is graded **before** revealing any of its labels.
+- Draws a `10%` random audit (`audit_fraction: 0.10`) using only answer IDs, strictly independent of `decision`.
+- Selection-bias protection: only initial calibration labels and random-audit labels update `q_hat`; escalated-only labels may retrain the router but **never** reach `q_hat` (`PermissionError` enforced).
+- Every router retrain triggers fresh recomputation of `w1..w3` (on routed `dev`) and `q_hat` (on cached calibration + audit outputs from the new router, cross-checked against `crepes`).
+
+Run the simulation:
+
+    python -m trace_edu.feedback simulate
+
+Optional flags: `--alpha 0.10 --initial-cal 50 --rounds 5 --no-retrain`.
+Outputs: `reports/phase7_feedback.json` and `reports/phase7_rounds.csv`.
+Notebook: `notebooks/phase7.ipynb`. Round checkpoints (`cache/feedback/round_*.json`, `round_*.json`, `checkpoints/`) are ignored by git.
 
 ### Citations (flagged for Phase 9 references)
 - Sinha, S. R., Parikh, A., & Sweta, S. (2026). Meta-Edu: An adaptive multi-agent framework for educational content generation and assessment. In *2026 IEEE International Conference on AI Engineering and Innovations (AIEI)*, **[MISSING: month]**, pp. **[MISSING: pages]**, **[MISSING: city]**. IEEE. https://doi.org/10.1109/AIEI69164.2026.11497270

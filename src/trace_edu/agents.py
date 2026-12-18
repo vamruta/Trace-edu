@@ -42,11 +42,19 @@ def grade_schema(n_points: int, max_mark: int) -> dict:
         "feedback": {"type": "string"}}}
 
 
-def build_graph(llm, search, cfg, grader_params: dict | None = None, route_fn=None):
+def build_graph(
+    llm,
+    search,
+    cfg,
+    grader_params: dict | None = None,
+    route_fn=None,
+    feedback_fn=None,
+):
     """search(question, k, theta) -> list of dicts with text, score, source.
     If grader_params is supplied ({'weights': (w1,w2,w3), 'q_hat': float, 'base': 0.25}),
     the Grader computes conformal prediction sets and applies the release rule.
-    If route_fn(state) is supplied, the Orchestrator calls it to select the mode."""
+    If route_fn(state) is supplied, the Orchestrator calls it to select the mode.
+    If feedback_fn(state) is supplied, the Feedback agent invokes it and logs its note."""
 
     def orchestrator(s):
         return {"mode": route_fn(s) if route_fn is not None else "single-pass"}
@@ -101,7 +109,10 @@ def build_graph(llm, search, cfg, grader_params: dict | None = None, route_fn=No
         )
 
     def feedback(s):
-        return {}  # stub until Phase 7
+        if feedback_fn is None:
+            return {}
+        note = feedback_fn(s)
+        return {"log": [LogEntry(agent="feedback", note=str(note or ""))]}
 
     def guarded(name, fn):
         def node(s):
