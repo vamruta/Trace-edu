@@ -1,0 +1,5 @@
+answers 2273, questions 81, overlaps 0
+splits: {'router_train': 400, 'dev': 400, 'calibration': 700, 'test': 773}
+marks: {0: 23, 1: 14, 2: 134, 3: 279, 4: 396, 5: 1427}
+empty or 'not answered': 13, their marks: {0: 13}
+manifest sha256: d0955adf8998519f

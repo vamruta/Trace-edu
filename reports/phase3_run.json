@@ -1,0 +1,10 @@
+{
+ "answers": 20,
+ "llm_calls": 79,
+ "tokens": 134279,
+ "malformed_outputs": 1,
+ "escalated_on_error": 0,
+ "no_evidence": 1,
+ "llm_seconds_per_answer": 9.6,
+ "projected_hours_full_single_pass": 6.1
+}

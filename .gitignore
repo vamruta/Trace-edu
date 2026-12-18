@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.env
+kaggle.json
+data/
+cache/
+indexes/
+/corpus/
+logs/
+mlruns/
+<<<<<<< HEAD
+*.tmp
+*.safetensors
+*.bin
+*_scores.json
+*_scores.csv
+cal_scores_*.json
+=======
+>>>>>>> 124135fd0618e3612550e49e15053bc34686be08

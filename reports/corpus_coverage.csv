@@ -1,0 +1,80 @@
+﻿question_id,question,top_score,source,page
+5.3,"What is the number of operations for insertion sort under a best-case scenario, and what is the best-case scenario?",0.001,"Open Data Structures (in C++), Pat Morin",253
+11.4,What is a function signature?,0.013,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",151
+3.6,"When defining a recursive function, what are possible causes for infinite recursion?",0.017,"Open Data Structures (in C++), Pat Morin",150
+6.3,What does the star (*) operator return?,0.029,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",115
+1.2,What stages in the software life cycle are influenced by the testing stage?,0.03,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",21
+2.4,When does C++ create a default constructor?,0.038,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",193
+3.1,What does a function signature include?,0.053,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",150
+8.6,How are infix expressions evaluated by computers?,0.061,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",143
+6.7,What is a function pointer?,0.129,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",151
+2.5,How many constructors can be created for a class?,0.133,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",402
+3.5,How are overloaded functions differentiated by the compiler?,0.153,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",167
+5.1,"In one sentence, what is the main idea implemented by insertion sort?",0.169,"Open Data Structures (in C++), Pat Morin",253
+5.2,"In one sentence, what is the main idea implemented by selection sort?",0.184,"Open Data Structures (in C++), Pat Morin",253
+11.1,What are the elements typically included in a class definition?,0.184,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",397
+6.6,What are the different ways to pass a pointer to a function?,0.187,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",171
+6.1,What is a pointer?,0.199,"Open Data Structures (in C++), Pat Morin",33
+2.3,What is the difference between a constructor and a function?,0.224,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",149
+11.2,What are the access-specifiers that can be used in a C++ class definition?,0.236,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",400
+11.3,How are objects initialized when they are created?,0.286,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",402
+2.7,What is the role of a header-file?,0.303,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",184
+12.4,"Briefly, how does selection sort work?",0.304,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",348
+1.1,What is the role of a prototype program in problem solving?,0.415,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",149
+2.2,What is the difference between a data member and a local variable inside a member function?,0.423,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",167
+6.2,What does the address (&) operator return?,0.468,"Open Data Structures (in C++), Pat Morin",43
+3.7,What are the similarities between iteration and recursion?,0.474,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",191
+10.1,What is a tree?,0.493,"Open Data Structures (in C++), Pat Morin",146
+11.9,Briefly describe the divide-and-conquer paradigm.,0.512,"Open Data Structures (in C++), Pat Morin",243
+2.1,What is typically included in a class definition?,0.529,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",397
+7.4,How are linked lists passed as arguments to a function?,0.55,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",155
+3.3,How does the compiler handle inline functions?,0.557,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",167
+1.4,Where do C++ programs begin to execute?,0.638,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",191
+12.2,What is the experimental approach for measuring the running time of an algorithm?,0.655,"Open Data Structures (in C++), Pat Morin",275
+3.4,What is the main advantage associated with function arguments that are passed by reference?,0.722,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",161
+7.5,What is the difference between a circular linked list and a basic linked list?,0.73,"Open Data Structures (in C++), Pat Morin",75
+11.7,What is the difference between an array that is declared as static and one that is not?,0.745,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",348
+11.8,What is the main difference between a string of characters that is read into a variable of type string versus a variable of type char[]?,0.747,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",93
+12.7,What are the main operations associated with a stack?,0.779,"Open Data Structures (in C++), Pat Morin",45
+9.2,What are the two main functions defined by a queue?,0.797,"Open Data Structures (in C++), Pat Morin",19
+4.4,"What is the difference between an array declared as static, and one that is not?",0.814,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",348
+4.5,How many dimensions need to be specified when passing a multi-dimensional array as an argument to a function?,0.817,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",316
+11.5,What is a recursive function?,0.834,"Open Data Structures (in C++), Pat Morin",148
+12.8,What is the Euler tour traversal of a tree?,0.85,"Open Data Structures (in C++), Pat Morin",162
+6.5,What does the sizeof operator return?,0.861,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",390
+1.6,Where are variables declared in a C++ program?,0.865,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",80
+11.6,What is the alternative way to solve a problem that could be solved through recursive functions?,0.868,"Open Data Structures (in C++), Pat Morin",273
+10.3,What is a leaf?,0.872,"Open Data Structures (in C++), Pat Morin",219
+8.7,What operations would you need to perform to find a given element on a stack?,0.908,"Open Data Structures (in C++), Pat Morin",45
+8.2,What are the two main functions defined by a stack?,0.911,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",167
+1.7,What is the main difference between a while and a do...while statement?,0.928,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",250
+4.1,What are the two different ways of specifying the length of an array?,0.952,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",320
+4.2,What is the main difference between strings declared using the type string versus strings declared using an array of characters?,0.959,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",348
+1.5,What is a variable?,0.961,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",76
+10.7,How many comparisons does it take to find an element in a binary search tree?,0.962,"Open Data Structures (in C++), Pat Morin",169
+10.2,What is the height of a tree?,0.965,"Open Data Structures (in C++), Pat Morin",146
+11.10,Briefly describe in one sentence how does merge sort work?,0.967,"Open Data Structures (in C++), Pat Morin",241
+5.4,What is the base case for a recursive implementation of merge sort?,0.968,"Open Data Structures (in C++), Pat Morin",241
+9.6,What is the stack operation corresponding to the enqueue operation in queues?,0.968,"Open Data Structures (in C++), Pat Morin",17
+6.4,How can an array be addressed in pointer/offset notation?,0.969,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",304
+9.1,What is a queue?,0.977,"Open Data Structures (in C++), Pat Morin",19
+12.10,How many steps does it take to search a node in a binary search tree?,0.977,"Open Data Structures (in C++), Pat Morin",282
+2.6,What is the difference between a function prototype and a function definition?,0.989,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",151
+9.3,How can you implement a queue with an array?,0.99,"Open Data Structures (in C++), Pat Morin",51
+1.3,What are the main advantages associated with object-oriented programming?,0.995,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",397
+7.1,What is a linked list?,0.996,"Open Data Structures (in C++), Pat Morin",75
+9.4,How can you implement a queue with a list?,0.996,"Open Data Structures (in C++), Pat Morin",75
+7.3,What is the main advantage of arrays over linked lists?,0.997,"Open Data Structures (in C++), Pat Morin",75
+8.3,How can you implement a stack with an array?,0.997,"Open Data Structures (in C++), Pat Morin",49
+8.4,How can you implement a stack with a list?,0.997,"Open Data Structures (in C++), Pat Morin",75
+7.2,What is the main advantage of linked lists over arrays?,0.998,"Open Data Structures (in C++), Pat Morin",75
+7.6,What is the main advantage of a doubly-linked list over a basic linked list?,0.998,"Open Data Structures (in C++), Pat Morin",77
+7.7,What is the main disadvantage of a doubly-linked list over a basic linked list?,0.998,"Open Data Structures (in C++), Pat Morin",75
+8.1,What is a stack?,0.998,"Open Data Structures (in C++), Pat Morin",105
+3.2,What is the scope of global variables?,0.999,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",165
+4.3,How are arrays passed to functions?,0.999,"Programming Fundamentals, 2nd ed., Busbee and Braunschweig",307
+10.6,What is the inorder traversal of a binary tree?,0.999,"Open Data Structures (in C++), Pat Morin",162
+12.5,What is the advantage of linked lists over arrays?,0.999,"Open Data Structures (in C++), Pat Morin",75
+12.9,How do you delete a node from a binary search tree?,0.999,"Open Data Structures (in C++), Pat Morin",190
+10.4,What is a binary tree?,1.0,"Open Data Structures (in C++), Pat Morin",146
+10.5,What is a binary search tree?,1.0,"Open Data Structures (in C++), Pat Morin",153

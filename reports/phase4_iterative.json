@@ -1,0 +1,9 @@
+{
+ "answers": 20,
+ "claims": 73,
+ "verifiable_claims": 60,
+ "claim_support_rate": 0.933,
+ "mean_support_per_answer": 0.859,
+ "answers_with_verifier_failure": 0,
+ "rewrite_rounds_used": 2
+}

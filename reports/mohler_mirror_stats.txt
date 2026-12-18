@@ -1,0 +1,4 @@
+questions listed 87, kept 81, answers 2273
+marks after rounding half up: {0: 23, 1: 14, 2: 134, 3: 279, 4: 396, 5: 1427}
+always-5 baseline: exact 0.628, within 1 0.802
+grader vs grader: exact 0.556, within 1 0.794, QWK (half up) 0.491

@@ -1,0 +1,7 @@
+method,k,recall,mrr,queries
+hybrid,3,0.744,0.795,39
+hybrid,5,0.962,0.795,39
+hybrid,10,0.987,0.795,39
+dense,3,0.709,0.786,39
+dense,5,0.927,0.786,39
+dense,10,0.94,0.786,39

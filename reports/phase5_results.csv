@@ -1,0 +1,4 @@
+alpha,target_coverage,q_hat,empirical_coverage,coverage_flagged,release_rate,abstention_rate,n_released,released_exact_error,released_mae,released_within_1_acc,avg_set_size,qwk,cohen_kappa,exact_accuracy,within_1_accuracy,mae,ece
+0.05,0.95,3.571694,0.9111,True,0.0111,0.9889,1,0.0,0.0,1.0,5.1667,0.2701,0.1043,0.3,0.4667,1.5556,0.0949
+0.1,0.9,2.954267,0.8778,False,0.0444,0.9556,4,0.5,1.25,0.5,4.8667,0.2701,0.1043,0.3,0.4667,1.5556,0.0949
+0.2,0.8,2.083042,0.7778,False,0.1,0.9,9,0.4444,1.1111,0.5556,4.0444,0.2701,0.1043,0.3,0.4667,1.5556,0.0949

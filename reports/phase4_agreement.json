@@ -1,0 +1,8 @@
+{
+ "claims": 100,
+ "tau": 0.5,
+ "agreement": 0.62,
+ "kappa": 0.255,
+ "human_supported": 76,
+ "verifier_supported": 48
+}

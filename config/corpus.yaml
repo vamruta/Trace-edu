@@ -1,0 +1,13 @@
+# Only files listed here are indexed. To add a book: put it in corpus/, add an entry, rebuild.
+# skip_pages is a list of 1-based PDF page numbers to leave out (front matter, index).
+documents:
+  - file: ods-cpp.pdf
+    title: "Open Data Structures (in C++), Pat Morin"
+    license: "CC BY"
+    url: "https://opendatastructures.org/ods-cpp.pdf"
+    skip_pages: []
+  - file: programming-fundamentals.pdf
+    title: "Programming Fundamentals, 2nd ed., Busbee and Braunschweig"
+    license: "CC BY-SA 4.0"
+    url: "https://press.rebus.community/programmingfundamentals/open/download?type=pdf"
+    skip_pages: []
