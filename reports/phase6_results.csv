@@ -1,0 +1,5 @@
+router,alpha,target_coverage,iter_rate_train,iter_rate_cal,iter_rate_test,mean_llm_calls,mean_tokens,mean_latency_s,claim_support_rate,mean_support_per_answer,q_hat,empirical_coverage,coverage_flagged,release_rate,abstention_rate,n_released,released_exact_error,released_mae,avg_set_size,qwk,cohen_kappa,exact_accuracy,within_1_accuracy,mae,ece
+always single-pass,0.1,0.9,0.0,0.0,0.0,5.0,6250.7,17.13,0.486,0.4702,2.954267,0.8778,False,0.0444,0.9556,4,0.5,1.25,4.8667,0.2701,0.1043,0.3,0.4667,1.5556,0.0949
+always iterative,0.1,0.9,1.0,1.0,1.0,9.489,15264.7,33.84,0.7832,0.707,4.392805,0.9444,False,0.0,1.0,0,,,5.2556,0.2703,0.1003,0.2889,0.4333,1.5778,0.104
+keyword router (Meta-Edu-style),0.1,0.9,0.4667,0.4444,0.4444,7.444,12014.1,26.59,0.6364,0.5849,5.59343,0.9444,False,0.0,1.0,0,,,5.5111,0.2867,0.0929,0.2889,0.4444,1.5556,0.1118
+learned router,0.1,0.9,0.0167,0.0667,0.0222,5.144,6619.8,17.57,0.493,0.4757,3.026657,0.9,False,0.0333,0.9667,3,0.3333,0.6667,4.9333,0.2755,0.104,0.3,0.4667,1.5444,0.1048

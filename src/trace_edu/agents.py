@@ -42,18 +42,14 @@ def grade_schema(n_points: int, max_mark: int) -> dict:
         "feedback": {"type": "string"}}}
 
 
-<<<<<<< HEAD
-def build_graph(llm, search, cfg, grader_params: dict | None = None):
+def build_graph(llm, search, cfg, grader_params: dict | None = None, route_fn=None):
     """search(question, k, theta) -> list of dicts with text, score, source.
     If grader_params is supplied ({'weights': (w1,w2,w3), 'q_hat': float, 'base': 0.25}),
-    the Grader computes conformal prediction sets and applies the release rule."""
-=======
-def build_graph(llm, search, cfg):
-    """search(question, k, theta) -> list of dicts with text, score, source."""
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
+    the Grader computes conformal prediction sets and applies the release rule.
+    If route_fn(state) is supplied, the Orchestrator calls it to select the mode."""
 
     def orchestrator(s):
-        return {"mode": "single-pass"}
+        return {"mode": route_fn(s) if route_fn is not None else "single-pass"}
 
     def retriever(s):
         hits = search(s.question, cfg["k"], cfg["theta"])
@@ -93,7 +89,6 @@ def build_graph(llm, search, cfg):
     def grader(s):
         if s.error:
             return {"decision": "escalate", "log": [LogEntry(agent="grader", note=s.error)]}
-<<<<<<< HEAD
         if grader_params is None:
             # Stub mode (Phase 3): nothing is released without calibration.
             return {"y_hat": int(statistics.median(x.mark for x in s.samples)), "decision": "escalate"}
@@ -104,10 +99,6 @@ def build_graph(llm, search, cfg):
             q_hat=grader_params["q_hat"],
             base=grader_params.get("base", 0.25),
         )
-=======
-        # Stub until Phase 5: nothing is released without calibration.
-        return {"y_hat": int(statistics.median(x.mark for x in s.samples)), "decision": "escalate"}
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
 
     def feedback(s):
         return {}  # stub until Phase 7

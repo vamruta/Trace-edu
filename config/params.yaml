@@ -49,3 +49,36 @@ conformal:
   curve_alphas: [0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]
   ece_bins: 10
   coverage_flag_margin: 0.03
+
+router:
+  model_path: "cache/models/learned_router.joblib"
+  # Frozen before any test-set evaluation. Do not tune on test data.
+  keyword_router_label: "keyword router (Meta-Edu-style)"
+  iterative_triggers_v1:
+    - "how"
+    - "why"
+    - "explain"
+    - "describe"
+    - "compare"
+    - "contrast"
+    - "difference"
+    - "advantages?"
+    - "disadvantages?"
+    - "trade-?offs?"
+    - "trace"
+    - "analy[sz]e"
+    - "justify"
+    - "prove"
+    - "steps?"
+    - "complexity"
+    - "big-?o"
+    - "asymptotic"
+    - "amortized"
+    - "running time"
+    - "worst-case"
+    - "best-case"
+    - "average-case"
+  meta_edu_algo1_substrings: ["quiz", "mcq", "assessment", "exam"]
+  # Dev-only tuning grid (optional --tune-dev flag; never touches calibration or test).
+  dev_grid_gamma: [0.0, 0.25, 0.5, 0.75, 1.0]
+  dev_grid_lambda: [0.0, 0.02, 0.05, 0.10, 0.20]

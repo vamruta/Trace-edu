@@ -62,25 +62,14 @@ def _key_hashes(states):
                 break
 
 
-<<<<<<< HEAD
 def load_split_items(split: str, n: int | None = None, cfg: dict | None = None):
     """Load processed Mohler items and deterministically pick the requested split subset."""
     cfg = cfg or load_config()
-=======
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=20)
-    ap.add_argument("--split", default="dev", choices=["dev", "router_train"])
-    args = ap.parse_args()
-    cfg = load_config()
-    set_seed(cfg["seed"])
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
     data, splits = ROOT / "data" / "processed" / "mohler.jsonl", ROOT / "data" / "splits" / "mohler.json"
     if not data.exists() or not splits.exists():
         sys.exit("Run python -m trace_edu.prepare --accept-unlicensed first.")
     with open(data, encoding="utf-8") as f:
         items = {r["id"]: r for r in map(json.loads, f)}
-<<<<<<< HEAD
     ids = sorted(json.loads(splits.read_text(encoding="utf-8"))[split])
     if n is None:
         eval_splits = cfg.get("data", {}).get("eval_splits") or {}
@@ -97,13 +86,6 @@ def setup(n: int | None, split: str, index=None):
 
     from trace_edu.kb import INDEX, load_index
     index = index if index is not None else load_index()
-=======
-    ids = json.loads(splits.read_text(encoding="utf-8"))[args.split]
-    chosen = [items[i] for i in random.Random(cfg["seed"]).sample(sorted(ids), args.n)]
-
-    from trace_edu.kb import INDEX, load_index
-    index = load_index()
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
     llm_cfg = cfg["llm"]
     digest, call = ollama_backend(llm_cfg["model"], llm_cfg["think"])
     options = {"num_ctx": llm_cfg["num_ctx"], "temperature": llm_cfg["temperature"],
@@ -116,7 +98,6 @@ def setup(n: int | None, split: str, index=None):
                         cfg["seed"], cfg["grade_samples"], cfg["pipeline"],
                         (INDEX / "manifest.json").read_text()])
     out_dir = ROOT / "cache" / "runs" / hashlib.sha256(stamp.encode()).hexdigest()[:12]
-<<<<<<< HEAD
 
     return cfg, items, chosen, build_graph(llm, index.search, cfg), llm, out_dir
 
@@ -128,9 +109,6 @@ def main():
     args = ap.parse_args()
     cfg, items, chosen, graph, llm, out_dir = setup(args.n, args.split)
     states = run_items(graph, chosen, out_dir)
-=======
-    states = run_items(build_graph(llm, index.search, cfg), chosen, out_dir)
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
 
     summary = summarise(states, len(items), len({r["question_id"] for r in items.values()}))
     report = ROOT / "reports" / "phase3_run.json"

@@ -1,11 +1,7 @@
 # TRACE-Edu
 
 Multi-agent RAG for short-answer grading and feedback, run locally with no paid API.
-<<<<<<< HEAD
-Status: **Phase 5 (conformal grading)** complete; ready for Phase 6.
-=======
-Status: **Phase 3 (agents and orchestration)**, in progress.
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
+Status: **Phase 6 (learned router)** — code ready (awaiting execution).
 
 ## Setup (Python 3.11, git, NVIDIA driver, Ollama from https://ollama.com/download)
     py -3.11 -m venv .venv          # Linux: python3.11 -m venv .venv
@@ -60,8 +56,6 @@ Verifier, Grader and Feedback are stubs, so every answer is currently sent to th
 Answer traces are in `cache/runs/`, the LLM call log in `logs/llm_calls.jsonl` and cached
 replies in `cache/llm/`. A stopped run resumes when the same command is run again.
 All three folders are ignored by git.
-<<<<<<< HEAD
-
 ## Verifier (Phase 4)
 MiniCheck (Flan-T5-large) scores each claim: claims about the student against the student answer,
 course facts against the retrieved passages. The LLM is unloaded before the verifier loads.
@@ -98,5 +92,34 @@ Reproduce the Phase 5 tables and curve:
     python -m trace_edu.conformal evaluate     # reports/phase5_conformal.json, phase5_results.csv, phase5_coverage_curve.csv
 
 Notebook: `notebooks/phase5.ipynb`. Intermediate calibration scores are saved under `cache/conformal/` (ignored by git).
-=======
->>>>>>> 124135fd0618e3612550e49e15053bc34686be08
+
+## Learned router (Phase 6)
+Compares four frozen routing policies (`always single-pass`, `always iterative`,
+`keyword router (Meta-Edu-style)`, and `learned router`), refitting `w1..w3` on routed `dev`
+and recomputing `q_hat` on routed `calibration` for each policy (strictly isolated from `test`).
+
+- **Oracle labels (`router_train` only)**: mode minimizing `|y_hat - y|/5 + gamma*(1 - support) + lambda_cost*calls` (`gamma=0.5`, `lambda_cost=0.05` in `config/params.yaml`). Calibration and test IDs are forbidden in training (`PermissionError`).
+- **Pre-generation router features (8 numeric columns from 5 groups)**:
+  1. `retrieval_score_mean`: mean sigmoid reranker score of kept passages (`0.0` if none).
+  2. `retrieval_score_spread`: std (`ddof=0`) of kept passage scores (`0.0` if `< 2`).
+  3. `passage_agreement`: mean pairwise token Jaccard overlap across kept passages (`1.0` if 1 passage, `0.0` if 0).
+  4. `question_type` (4 binary flags): `qtype_definition`, `qtype_procedural`, `qtype_comparative`, `qtype_causal_analytical`.
+  5. `answer_length`: word count of the student answer.
+- **Baselines**:
+  - `always single-pass`
+  - `always iterative`
+  - `keyword router (Meta-Edu-style)`: frozen regex `ITERATIVE_TRIGGERS_V1` in `config/params.yaml` and `src/trace_edu/router.py` (word-boundary, case-insensitive match on question text). Frozen before any test evaluation; never tuned on test data and never labeled "Meta-Edu's router".
+  - **Footnote (Meta-Edu Algorithm 1 verbatim)**: case-insensitive substring match against `("quiz", "mcq", "assessment", "exam")`, reported as a footnote in `reports/phase6_router.json`.
+
+Commands:
+
+    python -m trace_edu.router run-data        # cache single-pass & iterative on router_train/dev/cal/test
+    python -m trace_edu.router train           # train & save cache/models/learned_router.joblib (router_train only)
+    python -m trace_edu.router evaluate        # recalibrate q_hat & write reports/phase6_*
+    python -m trace_edu.router all             # run all three steps in order
+
+Notebook: `notebooks/phase6.ipynb`. Trained model files (`*.joblib`, `*.pkl`, `models/`) are ignored by git.
+
+### Citations (flagged for Phase 9 references)
+- Sinha, S. R., Parikh, A., & Sweta, S. (2026). Meta-Edu: An adaptive multi-agent framework for educational content generation and assessment. In *2026 IEEE International Conference on AI Engineering and Innovations (AIEI)*, **[MISSING: month]**, pp. **[MISSING: pages]**, **[MISSING: city]**. IEEE. https://doi.org/10.1109/AIEI69164.2026.11497270
+  *(Flagged: month, pages, and city are `[MISSING]` in the verified PDF metadata; keep as placeholders until confirmed in Phase 9.)*
